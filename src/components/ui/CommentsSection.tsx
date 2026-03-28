@@ -34,7 +34,7 @@ export default function CommentsSection({ analysisId }: { analysisId: string }) 
     try {
       const { data, error } = await supabase
         .from('comments')
-        .select('*, profiles(name)')
+        .select('*')
         .eq('analysis_id', analysisId)
         .order('created_at', { ascending: true });
       if (data) setComments(data);
